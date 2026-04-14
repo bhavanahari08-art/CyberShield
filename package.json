@@ -1,0 +1,15 @@
+{
+  "name": "cybershield-backend",
+  "version": "2.0.0",
+  "description": "CyberShield AI Threat Detection Backend (Node.js)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}

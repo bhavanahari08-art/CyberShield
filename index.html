@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBERSHIELD — AI Security Gateway</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       LOGIN PAGE
+  ═══════════════════════════════════════ -->
+  <div id="login-page" class="login-page">
+    <div class="login-box">
+      <div class="login-logo">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <path d="M24 4L6 12v11c0 10 7.2 19.3 18 21.8C34.8 42.3 42 33 42 23V12L24 4z" stroke="#00f7ff" stroke-width="2" fill="rgba(0,247,255,0.08)"/>
+          <path d="M17 24l5 5 9-9" stroke="#00f7ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1 class="login-title">CYBERSHIELD</h1>
+      <p class="login-subtitle">AI-Powered Pre-Download Security Gateway</p>
+
+      <div class="login-form">
+        <div class="login-error" id="loginError" style="display:none">
+          Please enter a valid WhatsApp number (min 10 digits).
+        </div>
+
+        <div class="lf-group">
+          <label>YOUR NAME</label>
+          <input type="text" id="loginName" placeholder="e.g. Roshini" autocomplete="off">
+        </div>
+
+        <div class="lf-group">
+          <label>WHATSAPP NUMBER <span class="wa-tag">📲 Alerts will be sent here</span></label>
+          <div class="phone-row">
+            <input type="text" id="countryCode" value="91" readonly>
+<input type="text" id="waNumber" placeholder="Enter 10 digit number">
+
+          </div>
+        </div>
+
+        <button class="btn-activate" id="activateBtn">🛡 Activate CyberShield</button>
+
+        <p class="login-note">Your number is stored locally and only used to send you security alerts.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       DASHBOARD
+  ═══════════════════════════════════════ -->
+  <div id="dashboard-page" style="display:none">
+
+    <div class="dashboard-layout">
+
+      <!-- SIDEBAR -->
+      <nav class="side-nav">
+        <div class="nav-header">
+          <div class="logo-box">
+            <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+              <path d="M11 2L3 6v5c0 4.5 3.3 8.7 8 9.9C16.7 19.7 20 15.5 20 11V6L11 2z" stroke="#00f7ff" stroke-width="1.5" fill="rgba(0,247,255,0.1)"/>
+              <path d="M8 11l2 2 4-4" stroke="#00f7ff" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>CYBERSHIELD</h2>
+        </div>
+
+        <!-- User info in sidebar -->
+        <div class="sidebar-user">
+          <div class="su-avatar">📲</div>
+          <div class="su-info">
+            <div class="su-name"  id="sidebarName">User</div>
+            <div class="su-num"   id="sidebarNum">+91 XXXXXXXXXX</div>
+          </div>
+        </div>
+
+        <ul>
+          <li class="nav-item active" onclick="switchTab(event,'tab-dashboard')"><span class="nav-icon">⬡</span> Command Center</li>
+          <li class="nav-item" onclick="switchTab(event,'tab-sandbox')"><span class="nav-icon">⬡</span> File Sandbox</li>
+          <li class="nav-item" onclick="switchTab(event,'tab-fraud')"><span class="nav-icon">⬡</span> Fraud Detection</li>
+          <li class="nav-item" onclick="switchTab(event,'tab-cases')"><span class="nav-icon">⬡</span> Case Manager</li>
+          <li class="nav-item" onclick="switchTab(event,'tab-logs')"><span class="nav-icon">⬡</span> System Logs</li>
+        </ul>
+
+        <div class="nav-footer">
+          <div class="load-info"><span>SYSTEM LOAD</span><span id="sysLoad">24%</span></div>
+          <div class="progress-bar"><div class="fill" id="sysLoadBar" style="width:24%"></div></div>
+          <div class="nav-status"><span class="status-dot green"></span> All Systems Nominal</div>
+
+          <!-- Logout + WA buttons in sidebar footer -->
+          <div class="sidebar-actions">
+            <button class="sidebar-btn btn-wa-side" id="sideWaBtn">📲 WhatsApp</button>
+            <button class="sidebar-btn btn-logout-side" id="sideLogoutBtn">⏻ Logout</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- MAIN -->
+      <main class="content-wrapper">
+
+        <!-- DASHBOARD TAB -->
+        <div id="tab-dashboard" class="tab-panel active">
+          <header class="page-header">
+            <div>
+              <h1>CYBERSHIELD</h1>
+              <p class="subtitle">AI-Powered Pre-Download Security Gateway</p>
+            </div>
+            <div class="header-badge"><span class="pulse-dot"></span> LIVE MONITORING</div>
+          </header>
+
+          <section class="metrics-container">
+            <div class="metric-card gold">
+              <div class="card-header"><span class="label">ACTIVE CASES</span></div>
+              <div class="value" id="activeCount">0</div>
+              <div class="subtext">Pending investigation</div>
+            </div>
+            <div class="metric-card red">
+              <div class="card-header"><span class="label">THREATS NEUTRALIZED</span></div>
+              <div class="value" id="neutralizedCount">0</div>
+              <div class="subtext">Successfully terminated</div>
+            </div>
+            <div class="metric-card green">
+              <div class="card-header"><span class="label">TOTAL DETECTIONS</span></div>
+              <div class="value" id="totalCount">0</div>
+              <div class="subtext">Across all vectors</div>
+            </div>
+          </section>
+
+          <section class="metrics-container status-section">
+            <div class="metric-card green">
+              <div class="card-header"><span class="label">SYSTEM OPERATIONAL</span></div>
+              <div class="value status-text">Online</div>
+            </div>
+            <div class="metric-card blue">
+              <div class="card-header"><span class="label">AI ENGINE</span></div>
+              <div class="value status-text" id="aiEngineStatus">Connecting...</div>
+            </div>
+            <div class="metric-card purple">
+              <div class="card-header"><span class="label">SANDBOX</span></div>
+              <div class="value status-text">Secure</div>
+            </div>
+          </section>
+
+          <section class="main-content">
+            <div class="chart-container card">
+              <h3>Network Activity Monitor</h3>
+              <div style="position:relative;height:260px;width:100%">
+                <canvas id="networkChart"></canvas>
+              </div>
+            </div>
+            <div class="health-indicators card">
+              <h3>System Health</h3>
+              <ul class="indicator-list">
+                <li><span>Firewall Status</span> <strong class="text-green">ACTIVE</strong></li>
+                <li><span>AI Core Analysis</span> <strong class="text-blue">SYNCED</strong></li>
+                <li><span>Encryption Matrix</span> <strong class="text-purple">STABLE</strong></li>
+                <li><span>Database Latency</span> <strong>12ms</strong></li>
+                <li><span>Blacklist Entries</span> <strong id="blacklistCount" class="text-red">0</strong></li>
+              </ul>
+              <div class="isolation-rate">
+                <div class="rate-label"><span>THREAT ISOLATION RATE</span><span>94%</span></div>
+                <div class="progress-bar"><div class="fill" style="width:94%"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="action-row">
+            <button onclick="triggerGlobalScan()">⟳ Global Threat Scan</button>
+            <button class="btn-outline" onclick="checkBackendStatus()">▣ Ping Backend</button>
+            <button class="btn-wa-main" onclick="openWhatsAppFromDashboard()">📲 Open WhatsApp</button>
+          </div>
+        </div>
+
+        <!-- FILE SANDBOX TAB -->
+        <div id="tab-sandbox" class="tab-panel">
+          <header class="page-header">
+            <div><h1>File Security Sandbox</h1><p class="subtitle">Pre-download malware analysis</p></div>
+          </header>
+          <section class="card">
+            <h2>Upload & Scan File</h2>
+            <p class="card-desc">Files are analyzed for malware signatures, extension risk, and metadata anomalies before any execution.</p>
+            <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+              <div class="upload-icon">⬆</div>
+              <p>Click to select or drop a file here</p>
+              <span class="upload-hint">Supports: .pdf, .exe, .apk, .zip, .docx, .js, and more</span>
+            </div>
+            <input type="file" id="fileInput" style="display:none" onchange="previewFile()">
+            <div id="filePreview" class="file-preview hidden"></div>
+            <button onclick="uploadFile()" id="scanBtn" disabled>⟳ Analyze File</button>
+            <div id="fileResult" class="result-box"></div>
+          </section>
+
+          <section class="card">
+            <h2>WhatsApp Scan Link Simulator</h2>
+            <p class="card-desc">Simulate the pre-download security flow triggered from a WhatsApp share link.</p>
+            <input type="text" id="scanLinkInput" placeholder="Paste link: https://yourapp.com/scan/{fileId}">
+            <button onclick="simulateScanLink()">▶ Simulate Scan Flow</button>
+            <div id="scanLinkResult" class="result-box"></div>
+          </section>
+        </div>
+
+        <!-- FRAUD DETECTION TAB -->
+        <div id="tab-fraud" class="tab-panel">
+          <header class="page-header">
+            <div><h1>Fraud Detection</h1><p class="subtitle">SMS & phone scam analysis engine</p></div>
+          </header>
+          <div class="two-col">
+            <section class="card">
+              <h2>Phone Number Check</h2>
+              <input type="text" id="phone" placeholder="e.g. +91-9999000000">
+              <button onclick="checkPhone()">⟳ Analyze Number</button>
+              <div id="phoneResult" class="result-box"></div>
+            </section>
+            <section class="card">
+              <h2>SMS / Message Scanner</h2>
+              <textarea id="message" rows="5" placeholder="Paste suspicious SMS content here..."></textarea>
+              <button onclick="checkMessage()">⟳ Scan Message</button>
+              <div id="smsResult" class="result-box"></div>
+            </section>
+          </div>
+          <section class="card">
+            <h2>URL Phishing Detector</h2>
+            <input type="text" id="urlInput" placeholder="Paste a URL to check">
+            <button onclick="checkURL()">⟳ Check URL</button>
+            <div id="urlResult" class="result-box"></div>
+          </section>
+        </div>
+
+        <!-- CASE MANAGER TAB -->
+        <div id="tab-cases" class="tab-panel">
+          <header class="page-header">
+            <div><h1>Case Manager</h1><p class="subtitle">All detected threats and their status</p></div>
+            <button onclick="clearAllCases()" class="btn-outline btn-sm">Clear All</button>
+          </header>
+          <section class="card">
+            <table class="case-table">
+              <thead>
+                <tr>
+                  <th>CASE ID</th><th>TYPE</th><th>CONTENT</th>
+                  <th>RISK</th><th>STATUS</th><th>TIME</th><th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="caseTableBody">
+                <tr class="empty-row"><td colspan="7">No cases yet. Run a scan to populate.</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <!-- LOGS TAB -->
+        <div id="tab-logs" class="tab-panel">
+          <header class="page-header">
+            <div><h1>System Logs</h1><p class="subtitle">Real-time AI activity feed</p></div>
+            <button onclick="clearLogs()" class="btn-outline btn-sm">Clear</button>
+          </header>
+          <section class="card">
+            <ul id="notifications"></ul>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="aiPrompts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #060a14;
+      color: #c8d8e8;
+      width: 300px;
+      min-height: 380px;
+    }
+
+    .header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #1c2d45;
+      background: #0b1120;
+    }
+    .shield-icon { font-size: 22px; }
+    .header-text h3 { font-size: 13px; color: #00f7ff; letter-spacing: 2px; font-weight: 700; }
+    .header-text p  { font-size: 10px; color: #4a6380; margin-top: 1px; }
+
+    /* ── LOGIN ── */
+    #login-screen { padding: 18px 16px; }
+    .login-title { font-size: 14px; font-weight: 700; color: #00f7ff; margin-bottom: 4px; letter-spacing: 1px; }
+    .login-sub   { font-size: 11px; color: #4a6380; margin-bottom: 18px; line-height: 1.6; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 10px; color: #4a6380; letter-spacing: 1px; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; }
+    .field input {
+      width: 100%; padding: 9px 11px;
+      background: #0f1829; border: 1px solid #1c2d45;
+      border-radius: 6px; color: #c8d8e8; font-size: 12px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus { border-color: #00f7ff; box-shadow: 0 0 0 2px rgba(0,247,255,0.1); }
+
+    .phone-row { display: flex; gap: 7px; }
+    .phone-row .code-input { width: 72px; flex-shrink: 0; text-align: center; }
+    .phone-row .num-input  { flex-grow: 1; }
+
+    .wa-hint { font-size: 10px; color: #25D366; margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+
+    .error-msg {
+      background: rgba(255,61,90,0.1); border: 1px solid #ff3d5a;
+      color: #ff3d5a; font-size: 11px; padding: 8px 10px;
+      border-radius: 5px; margin-bottom: 12px; display: none;
+    }
+
+    .btn-primary {
+      width: 100%; padding: 11px;
+      background: linear-gradient(135deg, #00f7ff, #10ffa0);
+      border: none; border-radius: 6px;
+      color: #000; font-weight: 700; font-size: 13px;
+      cursor: pointer; letter-spacing: 0.5px; margin-top: 4px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── MAIN ── */
+    #main-screen { display: none; padding: 14px 16px; }
+
+    .user-badge {
+      display: flex; align-items: center; gap: 10px;
+      background: #0f1829; border: 1px solid #1c2d45;
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 13px;
+    }
+    .wa-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(37,211,102,0.12); border: 1px solid #25D366;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; flex-shrink: 0;
+    }
+    .user-info { flex-grow: 1; }
+    .user-wa-num { font-size: 12px; color: #25D366; font-weight: 700; }
+    .user-name   { font-size: 10px; color: #4a6380; margin-top: 2px; }
+    .btn-logout  {
+      background: transparent; border: 1px solid #1c2d45;
+      color: #4a6380; font-size: 10px; padding: 4px 9px;
+      border-radius: 4px; cursor: pointer; transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-logout:hover { border-color: #ff3d5a; color: #ff3d5a; }
+
+    .status-pill {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 10px; color: #4a6380; margin-bottom: 14px;
+      background: rgba(16,255,160,0.05); border: 1px solid rgba(16,255,160,0.15);
+      padding: 7px 10px; border-radius: 6px;
+    }
+    .dot { width: 6px; height: 6px; background: #10ffa0; border-radius: 50%; box-shadow: 0 0 5px #10ffa0; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .section-lbl { font-size: 10px; color: #4a6380; letter-spacing: 1px; font-weight: 600; text-transform: uppercase; margin-bottom: 7px; }
+
+    input[type="file"] {
+      width: 100%; background: #0f1829; border: 1px solid #1c2d45;
+      border-radius: 5px; padding: 8px; color: #c8d8e8;
+      font-size: 11px; margin-bottom: 8px; cursor: pointer;
+    }
+
+    button {
+      width: 100%; padding: 9px;
+      background: linear-gradient(135deg, #00f7ff, #10ffa0);
+      border: none; border-radius: 5px;
+      color: #000; font-weight: 700; font-size: 12px;
+      cursor: pointer; letter-spacing: 0.5px; margin-bottom: 6px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    button:hover { opacity: 0.9; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    #result {
+      margin: 6px 0 8px; padding: 10px; border-radius: 6px;
+      font-size: 11px; line-height: 1.6; display: none;
+    }
+    .safe       { background: rgba(16,255,160,0.1);  border: 1px solid #10ffa0; color: #10ffa0; }
+    .malicious  { background: rgba(255,61,90,0.1);   border: 1px solid #ff3d5a; color: #ff3d5a; }
+    .suspicious { background: rgba(255,196,66,0.1);  border: 1px solid #ffc442; color: #ffc442; }
+    .loading    { background: rgba(0,247,255,0.1);   border: 1px solid #00f7ff; color: #00f7ff; }
+
+    #waSentBadge {
+      display: none;
+      background: rgba(37,211,102,0.1); border: 1px solid #25D366;
+      color: #25D366; font-size: 10px; padding: 7px 10px;
+      border-radius: 5px; text-align: center; margin-bottom: 8px;
+    }
+
+    .divider { border: none; border-top: 1px solid #1c2d45; margin: 10px 0; }
+
+    .bottom-btns { display: flex; flex-direction: column; gap: 6px; }
+    .btn-wa {
+      background: #25D366 !important; color: #fff !important;
+    }
+    .btn-outline {
+      background: transparent !important;
+      border: 1px solid #1c2d45 !important;
+      color: #4a6380 !important;
+    }
+    .btn-outline:hover { border-color: #00f7ff !important; color: #00f7ff !important; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="shield-icon">🛡</span>
+    <div class="header-text">
+      <h3>CYBERSHIELD</h3>
+      <p>AI Download Security Guard</p>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <p class="login-title" style="margin-top:16px">Setup CyberShield</p>
+    <p class="login-sub">Enter your WhatsApp number to receive instant alerts when a malicious file or link is blocked on your browser.</p>
+
+    <div class="error-msg" id="loginError">Please enter a valid phone number (min 8 digits).</div>
+
+    <div class="field">
+      <label>Your Name</label>
+      <input type="text" id="loginName" placeholder="e.g. Roshini">
+    </div>
+
+    <div class="field">
+      <label>WhatsApp Number</label>
+      <div class="phone-row">
+        <input type="text" id="countryCode" class="code-input" placeholder="+91" maxlength="5">
+        <input type="text" id="waNumber" class="num-input" placeholder="9876543210" maxlength="12">
+      </div>
+      <div class="wa-hint">📲 Threat alerts will be sent here automatically</div>
+    </div>
+
+    <div class="error-msg" id="loginError2"></div>
+    <button class="btn-primary" id="loginBtn">🛡 Activate CyberShield</button>
+  </div>
+
+  <!-- MAIN SCREEN -->
+  <div id="main-screen">
+
+    <!-- Logged-in user -->
+    <div class="user-badge">
+      <div class="wa-avatar">📲</div>
+      <div class="user-info">
+        <div class="user-wa-num" id="displayWaNum">+91 XXXXXXXXXX</div>
+        <div class="user-name"   id="displayName">CyberShield Active</div>
+      </div>
+      <button class="btn-logout" id="logoutBtn">Logout</button>
+    </div>
+
+    <!-- Status -->
+    <div class="status-pill">
+      <span class="dot"></span>
+      <span>All downloads being monitored in real-time</span>
+    </div>
+
+    <!-- File scan -->
+    <div class="section-lbl">Scan a file manually</div>
+    <input type="file" id="fileInput">
+    <button id="uploadBtn">⟳ Scan File Now</button>
+
+    <div id="result"></div>
+    <div id="waSentBadge">✅ WhatsApp alert sent to your number!</div>
+
+    <hr class="divider">
+
+    <div class="bottom-btns">
+      <button class="btn-wa"      id="openWaBtn">📲 Open WhatsApp</button>
+      <button class="btn-outline" id="openDashboard">▣ Open Full Dashboard</button>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
